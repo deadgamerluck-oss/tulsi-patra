@@ -18,6 +18,10 @@ import { Footer } from "@/components/site/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import { ScrollProgress, TulsiLeaves } from "@/components/site/decor";
 import { SiteChrome } from "@/components/site/SiteChrome";
+import { ConsentBanner } from "@/components/site/ConsentBanner";
+import { TrackingTags } from "@/components/site/TrackingTags";
+import { consentDefaults } from "@/lib/consent-defaults";
+import { trackingQuery } from "@/lib/content.queries";
 import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
@@ -81,10 +85,12 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  loader: ({ context }) => context.queryClient.ensureQueryData(trackingQuery),
+  head: ({ loaderData }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      ...(loaderData?.searchConsole ? [{ name: "google-site-verification", content: loaderData.searchConsole }] : []),
       { title: "Tulsipatra — Pujya Snehalbhai Thaker" },
       { name: "description", content: "Tulsipatra, formed by Pujya Snehalbhai Thaker: Shree Ram Katha, Sundarkand Path, a library of scriptures to read like books, Panchang and events, in English, Hindi and Gujarati." },
       { name: "author", content: "Pujya Snehalbhai Thaker" },
@@ -117,6 +123,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: consentDefaults }} />
         <HeadContent />
       </head>
       <body>
@@ -153,6 +160,8 @@ function RootComponent() {
           </main>
           <Footer />
         </SiteChrome>
+        <TrackingTags />
+        <ConsentBanner />
         <Toaster />
       </I18nProvider>
     </QueryClientProvider>
