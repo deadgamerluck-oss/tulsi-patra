@@ -1,0 +1,341 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-gold: var(--gold);
+  --color-moon: var(--moon);
+  --color-primary-glow: var(--primary-glow);
+  --color-paper: var(--paper);
+  --color-paper-edge: var(--paper-edge);
+  --color-ink: var(--ink);
+  --color-wood: var(--wood);
+  --color-leaf: var(--leaf);
+  --color-kids-surface: var(--kids-surface);
+  --color-kids-panel: var(--kids-panel);
+  --color-kids-outline: var(--kids-outline);
+  --font-display: "Cormorant Garamond", "Tiro Devanagari Hindi", "Noto Serif Gujarati", serif;
+  --font-sans: "Mukta", "Noto Sans Gujarati", system-ui, sans-serif;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.975 0.018 85);
+  --foreground: oklch(0.27 0.06 30);
+  --card: oklch(0.99 0.012 85);
+  --card-foreground: oklch(0.27 0.06 30);
+  --popover: oklch(0.99 0.012 85);
+  --popover-foreground: oklch(0.27 0.06 30);
+  --primary: oklch(0.66 0.18 50);
+  --primary-foreground: oklch(0.99 0.01 85);
+  --primary-glow: oklch(0.8 0.16 75);
+  --secondary: oklch(0.36 0.12 25);
+  --secondary-foreground: oklch(0.97 0.02 85);
+  --muted: oklch(0.94 0.025 80);
+  --muted-foreground: oklch(0.47 0.05 40);
+  --accent: oklch(0.8 0.14 85);
+  --accent-foreground: oklch(0.27 0.06 30);
+  --gold: oklch(0.76 0.13 80);
+  --moon: oklch(0.96 0.05 92);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.88 0.04 75);
+  --input: oklch(0.88 0.04 75);
+  --ring: oklch(0.66 0.18 50);
+  --paper: oklch(0.965 0.03 88);
+  --paper-edge: oklch(0.9 0.05 82);
+  --ink: oklch(0.24 0.04 40);
+  --wood: oklch(0.42 0.07 50);
+  --leaf: oklch(0.52 0.13 145);
+  --kids-surface: var(--background);
+  --kids-panel: color-mix(in oklab, var(--primary) 9%, var(--card));
+  --kids-outline: color-mix(in oklab, var(--secondary) 35%, var(--border));
+  --shadow-comic: 3px 4px 0 color-mix(in oklab, var(--gold) 28%, transparent);
+  --gradient-paper: linear-gradient(180deg, oklch(0.975 0.028 90), oklch(0.95 0.04 85));
+  --gradient-wood: linear-gradient(180deg, oklch(0.5 0.08 55), oklch(0.34 0.06 45));
+  --gradient-dawn: radial-gradient(120% 90% at 70% 20%, oklch(0.93 0.09 80), oklch(0.975 0.018 85) 60%);
+  --shadow-book: 0 30px 60px -25px oklch(0.2 0.06 25 / 0.55), 0 8px 18px -10px oklch(0.2 0.06 25 / 0.35);
+  --gradient-saffron: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-dusk: linear-gradient(180deg, oklch(0.2 0.06 25 / 0.15), oklch(0.2 0.06 25 / 0.85));
+  --shadow-glow: 0 18px 40px -16px color-mix(in oklab, var(--primary) 55%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+@layer base {
+  body { font-family: var(--font-sans); line-height: 1.65; }
+  h1, h2, h3, h4 { font-family: var(--font-display); }
+  html { scroll-behavior: smooth; }
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+  }
+  #main-content { scroll-margin-top: 11rem; }
+  #main-content:focus, #site-header:focus { outline: none; }
+  input, select, textarea { font-size: 1rem; min-width: 0; max-width: 100%; }
+  :where(main, footer) :where(h1, h2, h3, p, li, dd, a) { overflow-wrap: anywhere; }
+  :where(main, footer) :where(.grid, .flex) > * { min-width: 0; }
+}
+
+@utility bg-saffron { background-image: var(--gradient-saffron); }
+@utility bg-dusk { background-image: var(--gradient-dusk); }
+@utility shadow-glow { box-shadow: var(--shadow-glow); }
+@utility shadow-book { box-shadow: var(--shadow-book); }
+@utility bg-paper-grain { background-image: var(--gradient-paper); }
+@utility bg-wood { background-image: var(--gradient-wood); }
+@utility bg-dawn { background-image: var(--gradient-dawn); }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes flicker { 0%,100% { opacity: 1; transform: scaleY(1); } 50% { opacity: .8; transform: scaleY(.9) translateY(1px); } }
+@keyframes float-petal { 0% { transform: translateY(-10vh) rotate(0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translateY(110vh) rotate(540deg); opacity: 0; } }
+@keyframes slow-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+
+@keyframes beacon { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary-glow) 80%, transparent); } 50% { opacity: .45; box-shadow: 0 0 0 7px transparent; } }
+@keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes halo { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: .9; transform: scale(1.04); } }
+@utility animate-beacon { animation: beacon 1.6s ease-in-out infinite; }
+@utility animate-sway { animation: sway 5s ease-in-out infinite; transform-origin: bottom center; }
+@utility animate-halo { animation: halo 6s ease-in-out infinite; }
+@utility animate-fade-up { animation: fade-up 1s cubic-bezier(.2,.7,.2,1) both; }
+@utility animate-spin-slow { animation: spin-slow 80s linear infinite; }
+@utility animate-flicker { animation: flicker 1.6s ease-in-out infinite; transform-origin: bottom; }
+@utility animate-slow-zoom { animation: slow-zoom 14s ease-out both; }
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+.petal { position: absolute; top: 0; width: 14px; height: 14px; border-radius: 70% 0 70% 0; background: var(--primary-glow); animation: float-petal linear infinite; }
+
+/* Ambient devotional layer: drifting tulsi leaves, devotional symbols. */
+@keyframes leaf-drift {
+  0% { transform: translate3d(0, calc(-12vh - var(--rest)), 0); opacity: 0; }
+  8%, 90% { opacity: 1; }
+  100% { transform: translate3d(var(--drift), calc(112vh - var(--rest)), 0); opacity: 0; }
+}
+@keyframes leaf-turn { 0%, 100% { transform: rotate(-24deg); } 50% { transform: rotate(28deg); } }
+.tulsi-sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.tulsi-leaf { position: absolute; top: var(--rest); opacity: 1; animation: leaf-drift linear infinite; will-change: transform; }
+.tulsi-leaf svg { display: block; opacity: .3; transform: rotate(-24deg); animation: leaf-turn ease-in-out infinite; }
+@media (max-width: 639px) { .tulsi-leaf:nth-child(even) { display: none; } }
+.om-mark { font-family: var(--font-display); }
+/* The Om has its own row above the page title. */
+.page-banner-grid { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.25rem; }
+.page-banner-copy { position: relative; z-index: 1; width: 100%; }
+
+.home-opening {
+  min-height: calc(100svh - var(--opening-top, 145px));
+}
+.home-opening-wash {
+  background: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 94%, transparent) 30%, color-mix(in oklab, var(--background) 48%, transparent) 65%, color-mix(in oklab, var(--background) 12%, transparent) 100%);
+}
+.home-opening-composition { min-height: inherit; }
+.home-opening-figure {
+  position: relative;
+  margin-inline: -1.5rem;
+  align-self: end;
+  mask-image: linear-gradient(to bottom, transparent, black 14%, black 90%, transparent);
+}
+.home-opening-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 52% center; filter: none; }
+@media (min-width: 768px) {
+  .home-opening-composition { min-height: calc(100svh - var(--opening-top, 145px)); }
+  .home-opening-figure {
+    position: absolute;
+    inset: 0 -6rem 0 40%;
+    align-self: stretch;
+    margin: 0;
+    mask-image: linear-gradient(to right, transparent, black 28%);
+  }
+  .home-opening-photo { object-position: 52% center; }
+}
+.kids-world { background-color: var(--kids-surface); }
+.kids-comic { border: 2px solid var(--kids-outline); border-radius: 8px; box-shadow: var(--shadow-comic); }
+.kids-bubble { position: relative; border: 2px solid var(--kids-outline); border-radius: 50%; background: var(--card); padding: 1.25rem 1.5rem; }
+.kids-bubble::after { content: ""; position: absolute; bottom: -10px; left: 28%; width: 16px; height: 16px; background: var(--card); border-right: 2px solid var(--kids-outline); border-bottom: 2px solid var(--kids-outline); transform: rotate(45deg); }
+.kids-character { object-fit: contain; object-position: bottom; filter: none; opacity: 1; image-rendering: auto; }
+.kids-guide-motion { animation: kids-bob 6s ease-in-out infinite; }
+@keyframes kids-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.kids-friend-character { display: block; width: 100%; object-fit: contain; object-position: center bottom; filter: none; opacity: 1; }
+.kids-playful-marks { display: flex; align-items: center; gap: 1rem; color: var(--gold); margin-bottom: 1.25rem; }
+.kids-story-card { transition: transform .25s ease; }
+.kids-story-card:hover { transform: translateY(-5px); }
+@media (max-width: 767px) {
+  .home-opening { min-height: 0; }
+  .home-opening-wash {
+    background: linear-gradient(180deg, color-mix(in oklab, var(--background) 97%, transparent) 0%, color-mix(in oklab, var(--background) 93%, transparent) 45%, color-mix(in oklab, var(--background) 20%, transparent) 100%);
+  }
+}
+
+/* Book covers: cloth-bound look in one of six tones. */
+.book-cover { --tone-a: oklch(0.36 0.12 25); --tone-b: oklch(0.26 0.09 20); background-image: linear-gradient(100deg, oklch(0 0 0 / 0.28) 0, transparent 7%, oklch(1 0 0 / 0.08) 9%, transparent 13%), linear-gradient(135deg, var(--tone-a), var(--tone-b)); color: oklch(0.93 0.08 85); box-shadow: var(--shadow-book); }
+.book-cover[data-tone="saffron"] { --tone-a: oklch(0.62 0.17 50); --tone-b: oklch(0.45 0.15 38); }
+.book-cover[data-tone="crimson"] { --tone-a: oklch(0.45 0.17 20); --tone-b: oklch(0.3 0.12 15); }
+.book-cover[data-tone="gold"] { --tone-a: oklch(0.6 0.12 75); --tone-b: oklch(0.42 0.1 60); }
+.book-cover[data-tone="indigo"] { --tone-a: oklch(0.36 0.1 275); --tone-b: oklch(0.24 0.08 280); }
+.book-cover[data-tone="green"] { --tone-a: oklch(0.42 0.1 150); --tone-b: oklch(0.28 0.07 155); }
+.library-book-display {
+  position: relative;
+  isolation: isolate;
+  transform: perspective(900px) rotateY(-14deg) rotateZ(-3deg);
+  transition: transform .45s ease;
+}
+.library-book-display::before {
+  content: "";
+  position: absolute;
+  inset: 5px -8px 4px 9px;
+  z-index: -1;
+  border: 1px solid var(--paper-edge);
+  border-radius: 0 4px 4px 0;
+  background: repeating-linear-gradient(90deg, var(--paper) 0 2px, var(--paper-edge) 2px 3px);
+  box-shadow: var(--shadow-book);
+}
+.library-book-display .book-cover { box-shadow: none; }
+.group:hover .library-book-display,
+.group:focus-visible .library-book-display {
+  transform: perspective(900px) translateY(-8px) rotateY(-9deg) rotateZ(-1deg);
+}
+.book-page { background-image: var(--gradient-paper); color: var(--ink); }
+.book-page-left { box-shadow: inset -28px 0 32px -26px oklch(0.2 0.06 25 / 0.45); }
+.book-page-right { box-shadow: inset 28px 0 32px -26px oklch(0.2 0.06 25 / 0.45); }
+
+/* Page turning: a leaf lifts at the spine and folds over, showing the next page on its back. */
+@keyframes leaf-next { 0% { transform: rotateY(0deg) skewY(0deg); } 50% { transform: rotateY(-90deg) skewY(-3deg); } 100% { transform: rotateY(-180deg) skewY(0deg); } }
+@keyframes leaf-prev { 0% { transform: rotateY(0deg) skewY(0deg); } 50% { transform: rotateY(90deg) skewY(3deg); } 100% { transform: rotateY(180deg) skewY(0deg); } }
+@keyframes leaf-shade { 0%, 100% { opacity: 0; } 50% { opacity: .6; } }
+@keyframes sheet-out { 0% { transform: rotateY(0deg) skewY(0deg); } 100% { transform: rotateY(-115deg) skewY(-3deg); } }
+@keyframes sheet-in { 0% { transform: rotateY(-115deg) skewY(-3deg); } 100% { transform: rotateY(0deg) skewY(0deg); } }
+.book-flip { perspective: 2600px; }
+.book-leaf { position: relative; z-index: 2; display: grid; transform-style: preserve-3d; will-change: transform; }
+.book-leaf-next { transform-origin: left center; animation: leaf-next .8s cubic-bezier(.45,.05,.3,1) both; }
+.book-leaf-prev { transform-origin: right center; animation: leaf-prev .8s cubic-bezier(.45,.05,.3,1) both; }
+.book-leaf-face { position: relative; grid-area: 1 / 1; display: grid; overflow: hidden; backface-visibility: hidden; box-shadow: 0 0 40px -8px oklch(0.2 0.06 25 / 0.55); }
+.book-leaf-back { transform: rotateY(180deg); }
+.book-sheet { position: absolute; inset: 0; z-index: 2; display: grid; overflow: hidden; transform-origin: left center; backface-visibility: hidden; box-shadow: 12px 0 40px -8px oklch(0.2 0.06 25 / 0.55); }
+.book-sheet-out { animation: sheet-out .7s cubic-bezier(.45,.05,.3,1) both; }
+.book-sheet-in { animation: sheet-in .7s cubic-bezier(.45,.05,.3,1) both; }
+.book-leaf-face::after, .book-sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, oklch(0.2 0.06 25 / 0.55), transparent 55%, oklch(1 0 0 / 0.25)); opacity: 0; animation: leaf-shade .8s ease-in-out both; }
+/* Stacked page edges at the sides and foot of the open book. */
+.page-stack { flex: none; margin-block: 5px; background-image: repeating-linear-gradient(90deg, var(--paper-edge) 0 1px, var(--paper) 1px 3px); transition: width .6s ease; }
+.book-block { box-shadow: 0 2px 0 var(--paper-edge), 0 4px 0 var(--paper), 0 6px 0 var(--paper-edge); border-radius: 0.375rem; }
+.reader-text { font-family: var(--font-display); font-size: var(--reader-size, 1.2rem); line-height: 1.75; }
+
+/* Upcoming-event chakra: rises once from the bottom-left corner, then the wheel keeps turning. */
+@keyframes chakra-rise { from { opacity: 0; transform: translate(-70%, 130%) rotate(-30deg); } 70% { opacity: 1; transform: translate(0, -6px) rotate(2deg); } to { opacity: 1; transform: none; } }
+@keyframes chakra-spin { to { transform: rotate(360deg); } }
+.event-chakra { animation: chakra-rise 1.5s cubic-bezier(.2,.8,.2,1) .9s both; }
+.chakra-wheel { animation: chakra-spin 10s linear infinite; filter: drop-shadow(0 4px 10px color-mix(in oklab, var(--secondary) 45%, transparent)); }
+.chakra-glow { background: radial-gradient(circle, color-mix(in oklab, var(--primary-glow) 75%, transparent), transparent 70%); animation: halo 3.5s ease-in-out infinite; }
+
+/* Gentle site-wide movement: reading progress, rising sparks, lifting cards, drawn rules. */
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.scroll-progress { position: fixed; inset: 0 0 auto 0; z-index: 70; height: 3px; transform: scaleX(0); transform-origin: left; background-image: var(--gradient-saffron); pointer-events: none; }
+@supports (animation-timeline: scroll()) { .scroll-progress { animation: grow-x linear both; animation-timeline: scroll(root); } }
+@supports (animation-timeline: view()) { .title-rule { transform-origin: left; animation: grow-x linear both; animation-timeline: view(); animation-range: entry 0% entry 120%; } .title-rule.mx-auto { transform-origin: center; } }
+@keyframes spark-rise { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-18rem) scale(1.1); opacity: 0; } }
+.spark { position: absolute; bottom: -6px; width: 5px; height: 5px; border-radius: 9999px; opacity: 0; background: var(--gold); box-shadow: 0 0 8px 2px color-mix(in oklab, var(--primary-glow) 70%, transparent); animation: spark-rise ease-out infinite; }
+.lift { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease; }
+.lift:hover, .lift:focus-visible { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 16px 34px -18px color-mix(in oklab, var(--secondary) 55%, transparent); }
+.lift img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.lift:hover img { transform: scale(1.06) rotate(-1.5deg); }
+
+/* Panchang sky: the sun's path from sunrise to sunset over the river, and calendar cells that settle in. */
+@keyframes arc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sun-pulse { 0%, 100% { opacity: .35; transform: scale(1); } 50% { opacity: .7; transform: scale(1.35); } }
+@keyframes cell-in { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes moon-glow { 0%, 100% { filter: drop-shadow(0 0 2px color-mix(in oklab, var(--gold) 60%, transparent)); } 50% { filter: drop-shadow(0 0 9px color-mix(in oklab, var(--gold) 90%, transparent)); } }
+@keyframes sky-pan { from { transform: scale(1.08) translateX(-1.5%); } to { transform: scale(1.08) translateX(1.5%); } }
+.sky-art { animation: sky-pan 40s ease-in-out infinite alternate; }
+.sky-arc { stroke-dasharray: 1; animation: arc-draw 2.2s ease-out both; }
+.sky-sun-halo { transform-box: fill-box; transform-origin: center; animation: sun-pulse 3.2s ease-in-out infinite; }
+.moon-glow { animation: moon-glow 5s ease-in-out infinite; }
+.cal-cell { animation: cell-in .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 14ms); }
+.now-row { box-shadow: var(--shadow-glow); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .petal { display: none; }
+}
+
+/* Keep short landscape screens and device safe areas usable. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .site-motto { display: none; }
+  .event-chakra { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  .event-chakra .chakra-wheel { width: 3rem; height: 3rem; }
+}

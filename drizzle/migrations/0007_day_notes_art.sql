@@ -1,0 +1,2 @@
+ALTER TABLE public.day_notes ADD COLUMN IF NOT EXISTS art text;
+COMMENT ON COLUMN public.day_notes.art IS 'Festival picture chosen by the manager; empty means the website picks one from the festival name.';

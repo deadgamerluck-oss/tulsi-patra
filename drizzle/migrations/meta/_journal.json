@@ -1,0 +1,97 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796051333219,
+      "tag": "0000_create_booking_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796810738151,
+      "tag": "0001_tulsipatra_content_backend",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796812140514,
+      "tag": "0002_limit_public_site_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798295868564,
+      "tag": "0003_stage_expanded_kids_stories",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798364016736,
+      "tag": "0004_retire_kids_story_rewrite_stage",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798393484722,
+      "tag": "0005_kids_learning_import_stage",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798393992639,
+      "tag": "0006_retire_kids_learning_import",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798449058637,
+      "tag": "0007_day_notes_art",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798454512699,
+      "tag": "0008_festival_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798459080010,
+      "tag": "0009_allow_public_home_banner_setting",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798534182556,
+      "tag": "0010_add_gallery_manager_and_form_wording",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798536281920,
+      "tag": "0011_add_private_code_library",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1798536713009,
+      "tag": "0012_allow_public_tracking_setting",
+      "breakpoints": true
+    }
+  ]
+}

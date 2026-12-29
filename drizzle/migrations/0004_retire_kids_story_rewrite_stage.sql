@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.kids_story_rewrite_stage IS 'DEPRECATED: completed one-off Sanatan Kids rewrite import; rows removed after exact verification. No application access or further use.';

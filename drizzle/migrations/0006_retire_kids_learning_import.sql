@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.kids_learning_import_stage IS 'DEPRECATED: private staging for the completed trilingual Kids learning import; not used by the application. No public access.';

@@ -1,0 +1,1 @@
+ALTER TABLE public.day_notes ADD COLUMN details jsonb NOT NULL DEFAULT '{}'::jsonb; COMMENT ON COLUMN public.day_notes.details IS 'Reader-facing festival significance and observance notes in English, Hindi and Gujarati';
