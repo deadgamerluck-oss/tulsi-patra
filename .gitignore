@@ -15,6 +15,12 @@ dist-ssr
 .tanstack/**
 .nitro
 *.local
+env
+.env.local
+.env.development
+.env.test
+.env.production
+
 
 # Wrangler / Cloudflare
 .wrangler/
