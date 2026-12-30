@@ -60,7 +60,14 @@ export function Footer() {
         </div>
       </div>
       <div className="relative border-t border-gold/20 py-5 text-center text-sm opacity-80">
-        <a href="#site-header" className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-gold/60 px-5 text-base font-semibold text-gold"><ArrowUp aria-hidden="true" className="size-4" />{t.ui.usability.top}</a>
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="mb-4 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-gold/60 px-5 text-base font-semibold text-gold"
+        >
+          <ArrowUp aria-hidden="true" className="size-4" />
+          {t.ui.usability.top}
+        </button>
         <img src={MOTTO_GOLD} alt={t.ui.motto} width={900} height={124} loading="lazy" className="mx-auto h-6 w-auto brightness-0 invert" />
         <p className="mt-2">© {new Date().getFullYear()} {t.brand} · {t.ui.founder}. {t.footer.rights}</p>
         <p className="mt-2 px-6">Design, Developed &amp; Managed by <a href="https://macrowdigital.com/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-gold underline underline-offset-4">Macrow Digital</a></p>
