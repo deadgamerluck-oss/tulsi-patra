@@ -90,7 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      ...(loaderData?.searchConsole ? [{ name: "google-site-verification", content: loaderData.searchConsole }] : []),
+      { name: "google-site-verification", content: loaderData?.searchConsole || "NFmOFTGgJW9z7XKv_Xw3a_wczbdyci17SuVA6rrUIW0" },
       { title: "Tulsipatra — Pujya Snehalbhai Thaker" },
       { name: "description", content: "Tulsipatra, formed by Pujya Snehalbhai Thaker: Shree Ram Katha, Sundarkand Path, a library of scriptures to read like books, Panchang and events, in English, Hindi and Gujarati." },
       { name: "author", content: "Pujya Snehalbhai Thaker" },

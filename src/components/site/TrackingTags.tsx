@@ -48,7 +48,7 @@ function loadFacebookPixel(id: string) {
 /** Loads manager-saved tags only after the relevant consent choice permits them. */
 export function TrackingTags() {
   const query = useQuery(trackingQuery);
-  const ga = query.data?.googleAnalytics ?? "";
+  const ga = query.data?.googleAnalytics || "G-C63E2CTH3Y";
   const pixel = query.data?.facebookPixel ?? "";
   const loaded = useRef({ ga: "", pixel: "" });
 
